@@ -17,6 +17,8 @@ p{color:#d5dbe4;margin:0 0 14px}
 .tip{background:rgba(228,155,58,.12);border:1px solid rgba(228,155,58,.35);border-radius:12px;padding:14px;font-size:15px;color:#f3dcb8;margin-top:22px}
 a{color:#e49b3a}
 </style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1188079010358448');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1188079010358448&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
 <div class="box">
@@ -33,7 +35,7 @@ a{color:#e49b3a}
  if(st==='approved'&&id&&!sessionStorage.getItem('evm_'+id)){
   sessionStorage.setItem('evm_'+id,'1');
   (window.dataLayer=window.dataLayer||[]).push({event:'purchase',ecommerce:{transaction_id:id,currency:'ARS',value:16250,items:[{item_id:'ebook-vende-mas-ia',item_name:'Vendé más con IA',price:16250,quantity:1}]}});
-  if(window.fbq)fbq('track','Purchase',{value:16250,currency:'ARS'});
+  if(window.fbq)fbq('track','Purchase',{value:16250,currency:'ARS',content_ids:['ebook-vende-mas-ia'],content_type:'product'},{eventID:'mp-'+id});
  }
 })();
 </script>
