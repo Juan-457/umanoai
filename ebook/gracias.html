@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Gracias por tu compra! — Vendé más con IA</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TRW2TPQR');</script>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0f1b2d;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;line-height:1.6}
+.box{max-width:520px;background:#16263d;border-radius:20px;padding:40px 32px;text-align:center;border:1px solid rgba(255,255,255,.08)}
+.ok{width:64px;height:64px;border-radius:50%;background:#e49b3a;color:#1a1205;font-size:34px;line-height:64px;margin:0 auto 20px;font-weight:800}
+h1{font-family:Sora,sans-serif;font-size:30px;margin:0 0 12px}
+p{color:#d5dbe4;margin:0 0 14px}
+.tip{background:rgba(228,155,58,.12);border:1px solid rgba(228,155,58,.35);border-radius:12px;padding:14px;font-size:15px;color:#f3dcb8;margin-top:22px}
+a{color:#e49b3a}
+</style>
+</head>
+<body>
+<div class="box">
+ <div class="ok">✓</div>
+ <h1>¡Gracias por tu compra!</h1>
+ <p>Cuando Mercado Pago confirme el pago te llega un mail con el link personal para descargar <b>Vendé más con IA</b>. Suele tardar unos minutos.</p>
+ <p>Revisá también spam o promociones. Si en una hora no te llegó, escribinos a <a href="mailto:info@umanoai.com.ar">info@umanoai.com.ar</a>.</p>
+ <div class="tip"><b>Para arrancar:</b> empezá por el Bonus 1, tu ficha de vendedor. Con eso cargado, todos los prompts rinden más.</div>
+</div>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search),id=q.get('payment_id')||q.get('collection_id')||'',st=q.get('status')||q.get('collection_status')||'';
+ if(st&&st!=='approved'){document.querySelector('h1').textContent='Tu pago está en proceso';}
+ if(st==='approved'&&id&&!sessionStorage.getItem('evm_'+id)){
+  sessionStorage.setItem('evm_'+id,'1');
+  (window.dataLayer=window.dataLayer||[]).push({event:'purchase',ecommerce:{transaction_id:id,currency:'ARS',value:16250,items:[{item_id:'ebook-vende-mas-ia',item_name:'Vendé más con IA',price:16250,quantity:1}]}});
+  if(window.fbq)fbq('track','Purchase',{value:16250,currency:'ARS'});
+ }
+})();
+</script>
+</body>
+</html>
