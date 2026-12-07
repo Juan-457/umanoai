@@ -228,6 +228,7 @@ footer a{color:var(--muted)}
     <input type="email" id="email" name="email" required maxlength="120" autocomplete="email" placeholder="nombre@mail.com">
     <label for="email2">Repetí tu mail</label>
     <input type="email" id="email2" name="email2" required maxlength="120" autocomplete="off" placeholder="nombre@mail.com">
+    <input type="hidden" id="fbp" name="fbp"><input type="hidden" id="fbc" name="fbc">
     <div class="warn"><b>Revisá bien tu mail.</b> Ahí te llega el link de descarga: si tiene un error, el e-book no te va a llegar.</div>
     <div class="err" id="err"></div>
     <button class="btn" type="submit">Pagar con Mercado Pago</button>
@@ -264,6 +265,9 @@ footer a{color:var(--muted)}
   var m=!re.test(a)?'Revisá el mail: parece que tiene un error.':(a!==b?'Los dos mails no coinciden.':'');
   if(m){ev.preventDefault();err.textContent=m;err.style.display='block';return;}
   e1.value=a;e2.value=b;
+  var ck=function(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';};
+  var fbc=ck('_fbc'),fid=new URLSearchParams(location.search).get('fbclid');if(!fbc&&fid)fbc='fb.1.'+Date.now()+'.'+fid;
+  document.getElementById('fbp').value=ck('_fbp');document.getElementById('fbc').value=fbc;
   window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'begin_checkout',ecommerce:{currency:'ARS',value:16250,items:[{item_id:'ebook-vende-mas-ia',item_name:'Vendé más con IA',price:16250,quantity:1}]}});
   if(window.fbq)fbq('track','InitiateCheckout',{value:16250,currency:'ARS'});
  });
