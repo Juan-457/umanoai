@@ -212,4 +212,10 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://umanoai.com.ar/ebook/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.9</priority>
+  </url>
+
 </urlset>
