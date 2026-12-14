@@ -31,11 +31,12 @@ a{color:#e49b3a}
 <script>
 (function(){
  var q=new URLSearchParams(location.search),id=q.get('payment_id')||q.get('collection_id')||'',st=q.get('status')||q.get('collection_status')||'';
+ var monto=Number(q.get('monto')); if(!(monto>=1000&&monto<=1000000))monto=0; /* monto real cobrado, lo pone n8n en la URL de éxito. 0 = desconocido: no se dispara Purchase del navegador (queda el de CAPI, mismo event_id) */
  if(st&&st!=='approved'){document.querySelector('h1').textContent='Tu pago está en proceso';}
- if(st==='approved'&&id&&!sessionStorage.getItem('evm_'+id)){
+ if(st==='approved'&&id&&monto&&!sessionStorage.getItem('evm_'+id)){
   sessionStorage.setItem('evm_'+id,'1');
-  (window.dataLayer=window.dataLayer||[]).push({event:'purchase',ecommerce:{transaction_id:id,currency:'ARS',value:16250,items:[{item_id:'ebook-vende-mas-ia',item_name:'Vendé más con IA',price:16250,quantity:1}]}});
-  if(window.fbq)fbq('track','Purchase',{value:16250,currency:'ARS',content_ids:['ebook-vende-mas-ia'],content_type:'product'},{eventID:'mp-'+id});
+  (window.dataLayer=window.dataLayer||[]).push({event:'purchase',ecommerce:{transaction_id:id,currency:'ARS',value:monto,items:[{item_id:'ebook-vende-mas-ia',item_name:'Vendé más con IA',price:monto,quantity:1}]}});
+  if(window.fbq)fbq('track','Purchase',{value:monto,currency:'ARS',content_ids:['ebook-vende-mas-ia'],content_type:'product'},{eventID:'mp-'+id});
  }
 })();
 </script>
