@@ -67,6 +67,7 @@ a{color:inherit}
 .price{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .price b{font-family:Sora;font-size:34px}
 .price small{display:block;color:#aab4c3;font-size:14px}
+.js-precio s{font-weight:500;font-size:.68em;opacity:.72;margin-right:.3em}
 .cover{justify-self:center;width:min(360px,80vw);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);transform:rotate(2deg)}
 /* sections */
 section{padding:72px 0}
@@ -163,7 +164,7 @@ window.EBOOK_PRECIO={LISTA:32500,PROMO:16250,CODIGO:'VENDEMAS',FIN:'2026-12-31T2
     <div class="chips"><span>+40 prompts para copiar</span><span>Método de 5 piezas</span><span>Plan de 30 días</span><span>3 bonus</span></div>
     <div class="price">
      <a class="btn" href="#comprar" data-ev="cta_hero">Quiero el e-book</a>
-     <div><b class="js-precio">$32.500</b><small>Pago único · PDF al instante</small></div>
+     <div><b class="js-precio"><s>$32.500</s> $16.250</b><small>Pago único · PDF al instante</small></div>
     </div>
    </div>
    <img class="cover" fetchpriority="high" decoding="async" src="portada.jpg" alt="Tapa del e-book Vendé más con IA de Juan José Galván" width="655" height="926">
@@ -196,7 +197,7 @@ window.EBOOK_PRECIO={LISTA:32500,PROMO:16250,CODIGO:'VENDEMAS',FIN:'2026-12-31T2
    <div class="card"><span class="num">05</span><h3>Abrir puertas nuevas</h3><p>Prospección y mensajes que suenan a vos, no a un robot.</p></div>
    <div class="card"><span class="num">06</span><h3>Convertirlo en hábito</h3><p>Un plan de 30 días con tablero imprimible para medir el antes y el después.</p></div>
   </div>
-  <div class="center" style="margin:34px auto 0"><a class="btn" href="#comprar" data-ev="cta_mid">Quiero el e-book · <span class="js-precio">$32.500</span></a></div>
+  <div class="center" style="margin:34px auto 0"><a class="btn" href="#comprar" data-ev="cta_mid">Quiero el e-book · <span class="js-precio"><s>$32.500</s> $16.250</span></a></div>
  </div>
 </section>
 
@@ -244,7 +245,7 @@ window.EBOOK_PRECIO={LISTA:32500,PROMO:16250,CODIGO:'VENDEMAS',FIN:'2026-12-31T2
   <div class="buy-box">
    <div class="kicker">Descarga inmediata</div>
    <h2>Vendé más con IA</h2>
-   <div class="buy-price"><b class="js-precio">$32.500</b><span>pago único</span></div>
+   <div class="buy-price"><b class="js-precio"><s>$32.500</s> $16.250</b><span>pago único</span></div>
    <div class="js-promo" id="promo-timer" style="display:none"></div>
    <ul class="inc">
     <li>E-book PDF de 38 páginas</li>
@@ -258,7 +259,7 @@ window.EBOOK_PRECIO={LISTA:32500,PROMO:16250,CODIGO:'VENDEMAS',FIN:'2026-12-31T2
     <label for="email2">Repetí tu mail</label>
     <input type="email" id="email2" name="email2" required maxlength="120" autocomplete="off" placeholder="nombre@mail.com">
     <label for="codigo">Código de descuento (opcional)</label>
-    <input type="text" id="codigo" name="codigo" maxlength="30" autocomplete="off" placeholder="Código del anuncio">
+    <input type="text" id="codigo" name="codigo" maxlength="30" autocomplete="off" placeholder="Código del anuncio" value="VENDEMAS">
     <div class="js-promo" id="promo" style="display:none"></div>
     <input type="hidden" id="fbp" name="fbp"><input type="hidden" id="fbc" name="fbc">
     <div class="warn"><b>Revisá bien tu mail.</b> Ahí te llega el link de descarga: si tiene un error, el e-book no te va a llegar.</div>
@@ -286,7 +287,7 @@ window.EBOOK_PRECIO={LISTA:32500,PROMO:16250,CODIGO:'VENDEMAS',FIN:'2026-12-31T2
  <div class="wrap">© 2026 Juan José Galván · <a href="/">UmanoAI</a> · <a href="mailto:info@umanoai.com.ar">info@umanoai.com.ar</a> · <a href="mailto:info@umanoai.com.ar?subject=Bot%C3%B3n%20de%20arrepentimiento%20-%20E-book%20Vend%C3%A9%20m%C3%A1s%20con%20IA">Botón de arrepentimiento</a></div>
 </footer>
 
-<a class="btn sticky" href="#comprar" data-ev="cta_sticky">Quiero el e-book · <span class="js-precio">$32.500</span></a>
+<a class="btn sticky" href="#comprar" data-ev="cta_sticky">Quiero el e-book · <span class="js-precio"><s>$32.500</s> $16.250</span></a>
 
 
 <script>
@@ -299,7 +300,7 @@ window.EBOOK_PRECIO={LISTA:32500,PROMO:16250,CODIGO:'VENDEMAS',FIN:'2026-12-31T2
  function aplicado(){return Date.now()<FIN && norm(inp.value)===C.CODIGO;}
  function pintar(){
   var ok=aplicado(), p=ok?PROMO:LISTA;
-  document.querySelectorAll('.js-precio').forEach(function(el){el.textContent=fmt(p);});
+  document.querySelectorAll('.js-precio').forEach(function(el){el.innerHTML=ok?'<s>'+fmt(LISTA)+'</s> '+fmt(PROMO):fmt(LISTA);});
   var pr=document.getElementById('promo');
   if(norm(inp.value) && !ok){pr.style.display='block';pr.textContent=Date.now()>=FIN?'El código venció: se cobra '+fmt(LISTA)+'.':'Código no válido: se cobra '+fmt(LISTA)+'.';} else {pr.style.display=ok?'block':'none';pr.textContent=ok?'Código aplicado: pagás '+fmt(PROMO)+' en vez de '+fmt(LISTA)+'.':'';}
   window.__ebookPrecio=p;
@@ -313,7 +314,9 @@ window.EBOOK_PRECIO={LISTA:32500,PROMO:16250,CODIGO:'VENDEMAS',FIN:'2026-12-31T2
  }
  window.__ebookPrecio=LISTA;
  inp.addEventListener('input',pintar);
- pintar(); reloj(); setInterval(reloj,1000);
+ inp.value='VENDEMAS';
+ inp.dispatchEvent(new Event('input'));
+ reloj(); setInterval(reloj,1000);
 })();
 </script>
 <script>
