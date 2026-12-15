@@ -39,6 +39,20 @@ a{color:inherit}
 .kicker{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;color:var(--orange)}
 .btn{display:inline-block;background:var(--orange);color:#1a1205;font-weight:700;text-decoration:none;padding:16px 28px;border-radius:12px;border:0;font-size:17px;cursor:pointer;font-family:Sora,Inter,sans-serif;transition:transform .15s,background .15s}
 .btn:hover{background:#f0a943;transform:translateY(-1px)}
+/* oferta VENDEMAS */
+.oferta{background:var(--orange);color:#1a1205;padding:12px 0;text-align:center}
+.oferta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px}
+.of-p{display:flex;align-items:center;justify-content:center;gap:10px}
+.of-tag{background:var(--navy);color:#fff;font:800 13px Sora,Inter,sans-serif;padding:4px 10px;border-radius:99px;letter-spacing:.5px}
+.of-p s{font-size:18px;opacity:.7}
+.of-p b{font-family:Sora,Inter,sans-serif;font-size:40px;line-height:1}
+.of-t{font-size:14.5px;font-weight:600;flex-basis:100%;margin:-2px 0 0}
+.of-clock{display:flex;gap:6px;justify-content:center}
+.of-clock div{background:var(--navy);color:#fff;border-radius:8px;padding:4px 6px;min-width:54px;font:700 20px/1.1 Sora,Inter,sans-serif}
+.of-clock small{display:block;font:500 10px Inter,sans-serif;color:#aab4c3;text-transform:uppercase;letter-spacing:.5px}
+.oferta .btn{background:var(--navy);color:#fff;padding:11px 22px;font-size:16px}
+.oferta .btn:hover{background:var(--navy2)}
+@media(max-width:820px){.oferta .wrap{gap:6px 14px}.of-p b{font-size:36px}.oferta .btn{width:100%;max-width:340px}}
 /* hero */
 .hero{background:var(--navy);color:#fff;padding:28px 0 70px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.07);right:-160px;top:-180px}
@@ -128,6 +142,15 @@ window.EBOOK_PRECIO={LISTA:32500,PROMO:16250,CODIGO:'VENDEMAS',FIN:'2026-12-31T2
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TRW2TPQR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="oferta" id="oferta">
+ <div class="wrap">
+  <div class="of-p"><span class="of-tag">50% OFF</span><s>$32.500</s><b>$16.250</b></div>
+  <div class="of-t">con el código VENDEMAS hasta el 31/12</div>
+  <div class="of-clock" id="of-clock"><div><span id="of-d">--</span><small>días</small></div><div><span id="of-h">--</span><small>horas</small></div><div><span id="of-m">--</span><small>min</small></div><div><span id="of-s">--</span><small>seg</small></div></div>
+  <a class="btn" href="#comprar" id="of-btn" data-ev="cta_oferta">Quiero el e-book</a>
+ </div>
+</div>
 
 <header class="hero">
  <div class="wrap">
@@ -291,6 +314,27 @@ window.EBOOK_PRECIO={LISTA:32500,PROMO:16250,CODIGO:'VENDEMAS',FIN:'2026-12-31T2
  window.__ebookPrecio=LISTA;
  inp.addEventListener('input',pintar);
  pintar(); reloj(); setInterval(reloj,1000);
+})();
+</script>
+<script>
+/* Oferta VENDEMAS: cuenta regresiva (no se reinicia; al llegar a cero oculta el bloque). Solo visual: el monto lo decide n8n. */
+(function(){
+ var box=document.getElementById('oferta'),FIN=new Date(window.EBOOK_PRECIO && window.EBOOK_PRECIO.FIN || '2026-12-31T23:59:00-03:00').getTime();
+ var ids={d:'of-d',h:'of-h',m:'of-m',s:'of-s'},el={};for(var k in ids)el[k]=document.getElementById(ids[k]);
+ var p=function(n){return ('0'+n).slice(-2);};
+ var t;
+ function tick(){
+  var d=FIN-Date.now();
+  if(d<=0){box.style.display='none';clearInterval(t);return;}
+  el.d.textContent=Math.floor(d/864e5);el.h.textContent=p(Math.floor(d%864e5/36e5));el.m.textContent=p(Math.floor(d%36e5/6e4));el.s.textContent=p(Math.floor(d%6e4/1e3));
+ }
+ tick();
+ t=setInterval(tick,1000);
+ /* al tocar el botón se carga el código en el formulario (dispara el evento input para que el precio se actualice) */
+ document.getElementById('of-btn').addEventListener('click',function(){
+  var c=document.getElementById('codigo');
+  if(c&&!c.value){c.value='VENDEMAS';c.dispatchEvent(new Event('input'));}
+ });
 })();
 </script>
 <script>
